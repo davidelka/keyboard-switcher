@@ -41,34 +41,50 @@ class KeywordQueryEventListener(EventListener):
         # Get the source and target layouts from preferences
         source_layout = extension.preferences.get('source_layout', 'qwerty')
         target_layout = extension.preferences.get('target_layout', 'hebrew')
+        bidirectional = extension.preferences.get('bidirectional', False)
 
         converter = KeyboardLayoutConverter()
         
         try:
-            converted_text = converter.convert(query, source_layout, target_layout)
+            results = []
             
-            # Also show the reverse conversion
-            reverse_converted = converter.convert(query, target_layout, source_layout)
-            
-            results = [
-                ExtensionResultItem(
-                    icon='images/icon.png',
-                    name=converted_text,
-                    description=f'{source_layout.upper()} → {target_layout.upper()}: Click to copy',
-                    on_enter=CopyToClipboardAction(converted_text)
-                )
-            ]
-            
-            # Only add reverse if it's different from the direct conversion
-            if reverse_converted != converted_text:
+            if bidirectional:
+                # Bidirectional mode: auto-detect each character's language
+                converted_text = converter.bidirectional_convert(query)
                 results.append(
                     ExtensionResultItem(
                         icon='images/icon.png',
-                        name=reverse_converted,
-                        description=f'{target_layout.upper()} → {source_layout.upper()}: Click to copy',
-                        on_enter=CopyToClipboardAction(reverse_converted)
+                        name=converted_text,
+                        description='Bidirectional: Each char converted to opposite layout. Click to copy',
+                        on_enter=CopyToClipboardAction(converted_text)
                     )
                 )
+            else:
+                # Standard mode: convert based on configured source/target
+                converted_text = converter.convert(query, source_layout, target_layout)
+                
+                # Also show the reverse conversion
+                reverse_converted = converter.convert(query, target_layout, source_layout)
+                
+                results.append(
+                    ExtensionResultItem(
+                        icon='images/icon.png',
+                        name=converted_text,
+                        description=f'{source_layout.upper()} → {target_layout.upper()}: Click to copy',
+                        on_enter=CopyToClipboardAction(converted_text)
+                    )
+                )
+                
+                # Only add reverse if it's different from the direct conversion
+                if reverse_converted != converted_text:
+                    results.append(
+                        ExtensionResultItem(
+                            icon='images/icon.png',
+                            name=reverse_converted,
+                            description=f'{target_layout.upper()} → {source_layout.upper()}: Click to copy',
+                            on_enter=CopyToClipboardAction(reverse_converted)
+                        )
+                    )
             
             return RenderResultListAction(results)
             

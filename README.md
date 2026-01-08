@@ -40,6 +40,15 @@ Go to **Ulauncher Preferences → Extensions → Keyboard Switcher** to configur
 | Keyword | The trigger keyword | `kb` |
 | Source Layout | The keyboard layout you're typing with | `qwerty` |
 | Target Layout | The keyboard layout to convert to | `hebrew` |
+| Bidirectional Mode | Auto-detect each character's language and convert to opposite layout | `off` |
+
+### Bidirectional Mode
+
+When enabled, the extension will automatically detect each character:
+- **Hebrew characters** → converted to QWERTY equivalent
+- **English characters** → converted to Hebrew equivalent
+
+This is useful when you have mixed text or when you're not sure which direction to convert.
 
 ## Supported Layouts
 

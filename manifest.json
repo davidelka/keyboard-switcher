@@ -1,38 +1,45 @@
 {
-  "required_api_version": "^2.0.0",
-  "name": "Keyboard Switcher",
-  "description": "Convert text between different keyboard layouts (QWERTY, Hebrew, and more)",
-  "developer_name": "David",
-  "icon": "images/icon.png",
-  "preferences": [
-    {
-      "id": "kw",
-      "type": "keyword",
-      "name": "Keyboard Switcher",
-      "description": "Keyword to trigger the extension",
-      "default_value": "kb"
-    },
-    {
-      "id": "source_layout",
-      "type": "select",
-      "name": "Source Layout",
-      "description": "The keyboard layout you're typing with",
-      "default_value": "qwerty",
-      "options": [
-        "qwerty",
-        "hebrew"
-      ]
-    },
-    {
-      "id": "target_layout",
-      "type": "select",
-      "name": "Target Layout",
-      "description": "The keyboard layout to convert to",
-      "default_value": "hebrew",
-      "options": [
-        "qwerty",
-        "hebrew"
-      ]
-    }
-  ]
+    "required_api_version": "^2.0.0",
+    "name": "Keyboard Switcher",
+    "description": "Convert text between different keyboard layouts (QWERTY, Hebrew, and more)",
+    "developer_name": "David",
+    "icon": "images/icon.png",
+    "preferences": [
+        {
+            "id": "kw",
+            "type": "keyword",
+            "name": "Keyboard Switcher",
+            "description": "Keyword to trigger the extension",
+            "default_value": "kb"
+        },
+        {
+            "id": "source_layout",
+            "type": "select",
+            "name": "Source Layout",
+            "description": "The keyboard layout you're typing with",
+            "default_value": "qwerty",
+            "options": [
+                "qwerty",
+                "hebrew"
+            ]
+        },
+        {
+            "id": "target_layout",
+            "type": "select",
+            "name": "Target Layout",
+            "description": "The keyboard layout to convert to",
+            "default_value": "hebrew",
+            "options": [
+                "qwerty",
+                "hebrew"
+            ]
+        },
+        {
+            "id": "bidirectional",
+            "type": "checkbox",
+            "name": "Bidirectional Mode",
+            "description": "Automatically detect each character's language and convert to opposite layout",
+            "default_value": false
+        }
+    ]
 }

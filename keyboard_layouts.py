@@ -155,6 +155,46 @@ class KeyboardLayoutConverter:
     def get_available_layouts(self) -> list:
         """Return list of available keyboard layouts"""
         return list(self.layouts.keys())
+    
+    def is_hebrew_char(self, char: str) -> bool:
+        """Check if a character is Hebrew"""
+        return '\u0590' <= char <= '\u05FF'
+    
+    def is_english_char(self, char: str) -> bool:
+        """Check if a character is English letter"""
+        return char.isalpha() and char.isascii()
+    
+    def bidirectional_convert(self, text: str) -> str:
+        """
+        Convert text bidirectionally - Hebrew chars to QWERTY, English chars to Hebrew.
+        Each character is detected and converted to the opposite layout.
+        
+        Args:
+            text: The text to convert
+            
+        Returns:
+            The converted text with each character flipped to opposite layout
+        """
+        result = []
+        
+        for char in text:
+            if self.is_hebrew_char(char):
+                # Hebrew -> QWERTY
+                if char in HEBREW_TO_QWERTY:
+                    result.append(HEBREW_TO_QWERTY[char])
+                else:
+                    result.append(char)
+            elif self.is_english_char(char) or char in QWERTY_TO_HEBREW:
+                # English/QWERTY -> Hebrew
+                if char in QWERTY_TO_HEBREW:
+                    result.append(QWERTY_TO_HEBREW[char])
+                else:
+                    result.append(char)
+            else:
+                # Keep other characters (numbers, spaces, etc.)
+                result.append(char)
+        
+        return ''.join(result)
 
 
 # For easy testing
