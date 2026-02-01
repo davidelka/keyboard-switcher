@@ -6,7 +6,47 @@ Add new keyboard layouts here by creating new mappings.
 # QWERTY to Hebrew keyboard mapping
 # Based on standard Israeli keyboard layout
 QWERTY_TO_HEBREW = {
-    # Row 1 (number row - mostly same, but some have Hebrew)
+
+    
+    # Shifted characters
+    'Q': '/',
+    'W': "'",
+    'E': 'ק',
+    'R': 'ר',
+    'T': 'א',
+    'Y': 'ט',
+    'U': 'ו',
+    'I': 'ן',
+    'O': 'ם',
+    'P': 'פ',
+    '{': '}',
+    '}': '{',
+    '|': '|',
+    
+    'A': 'ש',
+    'S': 'ד',
+    'D': 'ג',
+    'F': 'כ',
+    'G': 'ע',
+    'H': 'י',
+    'J': 'ח',
+    'K': 'ל',
+    'L': 'ך',
+    ':': ':',
+    '"': '"',
+    
+    'Z': 'ז',
+    'X': 'ס',
+    'C': 'ב',
+    'V': 'ה',
+    'B': 'נ',
+    'N': 'מ',
+    'M': 'צ',
+    '<': '>',
+    '>': '<',
+    '?': '?',
+
+        # Row 1 (number row - mostly same, but some have Hebrew)
     '`': ';',
     '~': '~',
     
@@ -49,44 +89,6 @@ QWERTY_TO_HEBREW = {
     ',': 'ת',
     '.': 'ץ',
     '/': '.',
-    
-    # Shifted characters
-    'Q': '/',
-    'W': "'",
-    'E': 'ק',
-    'R': 'ר',
-    'T': 'א',
-    'Y': 'ט',
-    'U': 'ו',
-    'I': 'ן',
-    'O': 'ם',
-    'P': 'פ',
-    '{': '}',
-    '}': '{',
-    '|': '|',
-    
-    'A': 'ש',
-    'S': 'ד',
-    'D': 'ג',
-    'F': 'כ',
-    'G': 'ע',
-    'H': 'י',
-    'J': 'ח',
-    'K': 'ל',
-    'L': 'ך',
-    ':': ':',
-    '"': '"',
-    
-    'Z': 'ז',
-    'X': 'ס',
-    'C': 'ב',
-    'V': 'ה',
-    'B': 'נ',
-    'N': 'מ',
-    'M': 'צ',
-    '<': '>',
-    '>': '<',
-    '?': '?',
 }
 
 # Create reverse mapping (Hebrew to QWERTY)
